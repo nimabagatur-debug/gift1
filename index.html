@@ -88,6 +88,13 @@ button,b,strong,h1,h2,p,span{font-variant-numeric:lining-nums}
 .prize small{display:block;margin-top:8px;color:var(--gold);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
 .prize strong{display:block;margin-top:4px;font-size:28px;font-weight:700;line-height:1.2;color:var(--gold-hi)}
 #claimBtn{margin-top:22px}
+.prize.mystery .ico{animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}}
+.prize.rolling strong{opacity:.75}
+.prize.won{animation:won .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes won{0%{transform:scale(.85);opacity:.3}100%{transform:none;opacity:1}}
+.btn[disabled]{opacity:.7;cursor:wait}
+.err{color:#ffb3b3;font-size:14px;margin:10px 0 0;min-height:1em}
 .role{margin:4px 0 18px;color:var(--gold);font-size:12px;letter-spacing:.26em;text-transform:uppercase;min-height:1em}
 .personal{animation:rise .7s ease both}
 .personal .claimed{margin:18px 0 0;color:#9ff0c0;font-size:16px;font-weight:600}
@@ -145,9 +152,10 @@ button,b,strong,h1,h2,p,span{font-variant-numeric:lining-nums}
     <button class="x" id="closeBtn" type="button" aria-label="Close">×</button>
     <h2 id="hello"></h2>
     <p class="role" id="role"></p>
-    <div class="prize"><span class="ico" id="ico"></span><small>Your gift</small><strong id="prize"></strong></div>
+    <div class="prize" id="prizeBox"><span class="ico" id="ico">🎁</span><small id="prizeLabel">Your mystery gift</small><strong id="prize">Tap to draw your gift</strong></div>
     <button class="btn" id="claimBtn" type="button">Claim my gift</button>
-    <p class="note" id="note">Claim your gift to read your personal New Year message.</p>
+    <p class="err" id="err" role="status"></p>
+    <p class="note" id="note">Your gift is drawn at random when you claim it. Then you'll see your personal New Year message.</p>
     <div class="personal" id="personal" hidden>
       <p class="claimed">✓ Your gift is claimed</p>
       <div class="rule" aria-hidden="true"><i></i></div>
@@ -166,8 +174,12 @@ const calm = false; /* ambient animation always on (Windows "animations off" wou
 /* ================= EDIT HERE =================
    Each person gets a link:  https://your-site.vercel.app/?id=CODE  (or .../#CODE)
    name / title / msg = what they see. Words between *stars* are shown in gold italics.
-   The gift is picked at random from GIFTS per person and stays the same for that link.
-   To give someone a fixed gift, add  gift:2  (gift numbers start at 0). */
+   Gifts are drawn at random at the moment a person taps "Claim my gift", from a shared
+   pool in the Vercel database (6 lunch coupons + 3 of every other gift = 27).
+   The draw happens in api/claim.js. Opened outside your website (e.g. as a local file
+   or a preview), the page draws locally instead — for testing only. */
+const ON_SITE = /^https?:$/.test(location.protocol) && !/claude/.test(location.hostname);
+const CLAIM_URL = ON_SITE ? "/api/claim" : "";
 const PEOPLE = {
   "55494": {name:"Davaasuren", title:"Director", msg:"Every member of the team is grateful for all your work, your decisions and your patience over the past year. May the road you lead us on grow wider in the new year, may your family be filled with love, and may our shared success climb ever higher. Happy New Year!"},
   "uhxsy": {name:"Tuvshinjargal", title:"Manager", msg:"Heartfelt thanks for coordinating so many people and so much work. Just as your name means *calm happiness*, may your heart be calm, your life be happy and your work always be blessed in the new year."},
@@ -198,12 +210,14 @@ const PEOPLE = {
   "utvhe": {name:"Ganbaatar", title:"", msg:"Be as strong as *steel* and as brave as a *hero*, and may you overcome every hill and hardship in the new year. Thank you for your hard work this past year; we believe we will keep moving forward together. May your family stay healthy."}
 };
 const GIFTS = [
-  {ico:"☕", name:"Coffee for a week"},
-  {ico:"🎬", name:"Two cinema tickets"},
-  {ico:"🍫", name:"A box of chocolates"},
-  {ico:"📚", name:"A book of your choice"},
-  {ico:"🧧", name:"Lucky red envelope"},
-  {ico:"🍕", name:"Pizza lunch with the team"}
+  {ico:"☕", name:"Cup of coffee"},
+  {ico:"🎬", name:"Cinema ticket"},
+  {ico:"🍫", name:"Chocolate"},
+  {ico:"📚", name:"Book"},
+  {ico:"🧧", name:"Lucky red envelope (10,000₮)"},
+  {ico:"🍽️", name:"Lunch coupon with Nyambaatar"},
+  {ico:"🥤", name:"Drink"},
+  {ico:"🍦", name:"Ice cream"}
 ];
 const TARGET = new Date(2027,0,1,0,0,0).getTime();
 /* ============================================ */
@@ -234,29 +248,56 @@ const hash=(str,n)=>{let h=7; for(const ch of str) h=(h*31+ch.charCodeAt(0))>>>0
 let person=null;
 if(!code){ person={name:"Friend",code:"preview"}; $("preview").hidden=false; }
 else if(PEOPLE[code]) person=Object.assign({code},PEOPLE[code]);
-const KEY="ny2027-claimed-"+(person?person.code:"");
-const isClaimed=()=>{try{return localStorage.getItem(KEY)==="1"}catch(e){return false}};
-const setClaimed=()=>{try{localStorage.setItem(KEY,"1")}catch(e){}};
+const KEY="ny2027-gift-"+(person?person.code:"");
+const savedGift=()=>{try{const g=localStorage.getItem(KEY); return g!==null&&GIFTS[+g]?+g:null}catch(e){return null}};
+const saveGift=g=>{try{localStorage.setItem(KEY,String(g))}catch(e){}};
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function markClaimed(){$("claimBtn").style.display="none"; $("note").hidden=true; $("personal").hidden=false; $("openBtn").textContent="See my gift & message";}
+function showGift(gi,anim){ const b=$("prizeBox"); b.classList.remove("mystery","rolling"); $("ico").textContent=GIFTS[gi].ico; $("prizeLabel").textContent="Your gift"; $("prize").textContent=GIFTS[gi].name; if(anim){b.classList.remove("won"); void b.offsetWidth; b.classList.add("won");} }
+function markClaimed(gi,anim){ showGift(gi,anim); $("claimBtn").style.display="none"; $("note").hidden=true; $("err").textContent=""; $("personal").hidden=false; $("openBtn").textContent="See my gift & message"; }
 if(!person){ $("openBtn").style.display="none"; $("bad").classList.add("on"); }
 else{
-  const gi=Number.isInteger(person.gift)?person.gift%GIFTS.length:hash(person.code+"g",GIFTS.length);
   $("dear").textContent="Dear "+person.name;
   $("hello").textContent="Dear "+person.name+",";
   $("role").textContent=person.title||"";
   $("pmsg").innerHTML=esc(person.msg||"Wishing you a happy, healthy and joyful 2027!").replace(/\*([^*]+)\*/g,"<em>$1</em>");
-  $("ico").textContent=GIFTS[gi].ico; $("prize").textContent=GIFTS[gi].name;
   $("giftBg").className="bg b"+hash(person.code+"b",4);
-  if(isClaimed()) markClaimed();
+  $("prizeBox").classList.add("mystery");
+  const g=savedGift(); if(g!==null) markClaimed(g,false);
 }
-function openGift(){ const r=$("openBtn").getBoundingClientRect(); $("modal").classList.add("on"); $("closeBtn").focus(); confetti(r.left+r.width/2,r.top); show(4); }
+function openGift(){ const r=$("openBtn").getBoundingClientRect(); $("modal").classList.add("on"); $("closeBtn").focus(); confetti(r.left+r.width/2,r.top); show(3); }
 function closeGift(){ $("modal").classList.remove("on"); $("openBtn").focus(); }
 $("openBtn").addEventListener("click",openGift);
 $("closeBtn").addEventListener("click",closeGift);
 $("modal").addEventListener("click",e=>{ if(e.target===$("modal")) closeGift(); });
 addEventListener("keydown",e=>{ if(e.key==="Escape") closeGift(); });
-$("claimBtn").addEventListener("click",()=>{ const r=$("claimBtn").getBoundingClientRect(); setClaimed(); markClaimed(); confetti(r.left+r.width/2,r.top); show(6); });
+
+/* Draw the gift: from the shared Vercel database pool on your site, otherwise locally (testing) */
+async function requestGift(){
+  if(!CLAIM_URL) return {gift:Math.floor(Math.random()*GIFTS.length)};
+  const res=await fetch(CLAIM_URL+"?code="+encodeURIComponent(person.code),{method:"GET",cache:"no-store"});
+  const data=await res.json();
+  if(!data.ok) throw new Error(data.error||"Claim failed");
+  return data;
+}
+function spin(){ const b=$("prizeBox"); b.classList.remove("mystery"); b.classList.add("rolling"); let i=0;
+  return setInterval(()=>{ const g=GIFTS[i++%GIFTS.length]; $("ico").textContent=g.ico; $("prize").textContent=g.name; },90); }
+$("claimBtn").addEventListener("click",async()=>{
+  const btn=$("claimBtn"); btn.disabled=true; btn.textContent="Drawing your gift…"; $("err").textContent="";
+  const timer=spin(); const t0=Date.now();
+  try{
+    const data=await requestGift();
+    await new Promise(r=>setTimeout(r,Math.max(0,1600-(Date.now()-t0))));
+    clearInterval(timer);
+    const gi=+data.gift; if(!GIFTS[gi]) throw new Error("Unknown gift");
+    saveGift(gi); markClaimed(gi,true);
+    const r=$("prizeBox").getBoundingClientRect(); confetti(r.left+r.width/2,r.top); show(6);
+  }catch(err){
+    clearInterval(timer); $("prizeBox").classList.remove("rolling"); $("prizeBox").classList.add("mystery");
+    $("ico").textContent="🎁"; $("prize").textContent="Tap to draw your gift";
+    btn.disabled=false; btn.textContent="Claim my gift";
+    $("err").textContent=(err&&err.message==="No gifts left")?"Sorry, all gifts have been claimed.":"Couldn't reach the gift box. Please check your internet and try again.";
+  }
+});
 
 /* ---- Earth horizon with fiber routes (SVG) ---- */
 (function(){
