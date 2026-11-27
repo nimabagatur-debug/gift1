@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<!-- Link preview: upload new-year-2027-telecom.png next to this file and put its full URL here -->
+<meta property="og:title" content="Happy New Year 2027">
+<meta property="og:description" content="A New Year gift is waiting for you. Open your link to claim it!">
+<meta property="og:image" content="new-year-2027-telecom.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium, calm, warm — a New Year card from a transmission team
+   IDEA: the Earth at night seen from orbit, wrapped in glowing fiber routes, under a sky of gold light
+   PICTURE: one transparent glass card centred over a living light network, gold bokeh, fine fireworks and a glowing horizon
+   COLOUR and TYPE: midnight navy, champagne gold, a touch of cyan; Playfair Display only (weights + italic)
+   LAYOUT: one centred card that always fits the screen (desktop and phone); gift opens as a glass pop-up */
+:root{color-scheme:dark;--gold:#e9c46a;--gold-hi:#fff3cf;--gold-lo:#b8862b;--ink:#f7f3ea;--muted:#aebfd3;--cyan:#6fe7ff;
+  --glass:rgba(255,255,255,.045);--edge:rgba(233,196,106,.38);--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--serif);font-variant-numeric:lining-nums;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 38%,#12305a 0%,#0a1c38 45%,#050c1c 100%);
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+button,b,strong,h1,h2,p,span{font-variant-numeric:lining-nums}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#earth{position:fixed;left:0;right:0;bottom:0;width:100%;height:clamp(190px,40vh,480px);z-index:1;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+@media (max-width:700px){#earth{height:clamp(150px,26vh,260px)}}
+
+.wrap{position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vh,32px) 16px clamp(30px,8vh,90px)}
+.card{width:min(700px,100%);text-align:center;padding:clamp(22px,4.2vh,46px) clamp(20px,4vw,56px) clamp(20px,3.6vh,38px);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));border:1px solid var(--edge);border-radius:28px;
+  backdrop-filter:blur(7px) saturate(115%);-webkit-backdrop-filter:blur(7px) saturate(115%);
+  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);position:relative;transform-origin:50% 50%}
+.card::before,.card::after{content:"";position:absolute;width:38px;height:38px;border:1.5px solid var(--gold);opacity:.7}
+.card::before{top:12px;left:12px;border-right:0;border-bottom:0;border-top-left-radius:16px}
+.card::after{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-right-radius:16px}
+
+.dear{margin:0;color:var(--gold);font-size:clamp(13px,1.7vh,15px);font-weight:600;letter-spacing:.32em;text-transform:uppercase;padding-left:.32em}
+.hny{margin:.35em 0 0;font-style:italic;font-weight:400;font-size:clamp(34px,min(8.5vw,6.4vh),60px);line-height:1.05;color:var(--ink)}
+.year{margin:0;font-weight:900;font-size:clamp(92px,min(27vw,19vh),188px);line-height:.95;letter-spacing:.01em;
+  background:linear-gradient(100deg,var(--gold-lo) 0%,var(--gold) 20%,var(--gold-hi) 30%,var(--gold) 40%,var(--gold-lo) 58%,var(--gold) 78%,var(--gold-hi) 85%,var(--gold-lo) 100%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(233,196,106,.35));animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.tag{margin:.5em 0 0;color:var(--muted);font-style:italic;font-size:clamp(16px,2.2vh,20px)}
+
+.rule{display:flex;align-items:center;gap:14px;margin:clamp(14px,2.6vh,26px) auto;max-width:360px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--edge))}
+.rule::after{background:linear-gradient(90deg,var(--edge),transparent)}
+.rule i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+.count{display:flex;justify-content:center;align-items:stretch;margin:0 auto;max-width:480px;
+  background:rgba(5,12,28,.22);border:1px solid rgba(255,255,255,.09);border-radius:18px}
+.unit{flex:1;padding:clamp(8px,1.4vh,14px) 4px clamp(6px,1.1vh,10px)}
+.unit+.unit{border-left:1px solid rgba(255,255,255,.09)}
+.unit b{display:block;font-weight:600;font-size:clamp(28px,min(8vw,5vh),44px);line-height:1.05;color:#fff;font-variant-numeric:lining-nums tabular-nums}
+.unit b.tick{animation:pop .4s ease}
+.unit small{display:block;margin-top:2px;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding-left:.22em}
+@keyframes pop{from{opacity:.25;transform:translateY(-5px)}}
+#done{display:none;font-style:italic;font-size:26px;color:var(--gold-hi)}
+
+.btn{font:600 18px var(--serif);letter-spacing:.02em;cursor:pointer;border:0;border-radius:999px;padding:15px 38px;min-height:54px;color:#2a1a00;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));box-shadow:0 10px 30px rgba(233,196,106,.28),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(233,196,106,.4),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn:focus-visible,.x:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#openBtn{margin-top:clamp(16px,2.8vh,28px)}
+
+.from{margin:clamp(14px,2.6vh,26px) auto 0;max-width:460px;color:var(--muted);font-style:italic;font-size:clamp(14.5px,1.9vh,17px);line-height:1.55;text-wrap:balance}
+.from span{display:block;margin-top:4px;color:var(--gold);font-style:normal;font-weight:600;letter-spacing:.06em}
+.msg{display:none;margin-top:18px;color:var(--muted)}.msg.on{display:block}.msg strong{color:var(--gold-hi);display:block;font-size:20px}
+.preview{margin:10px 0 0;color:#7f93ab;font-size:12.5px}
+
+/* Gift pop-up */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,8,20,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal.on{display:flex}
+.gift{position:relative;width:min(460px,100%);max-height:calc(100% - 8px);overflow:auto;text-align:center;border-radius:26px;padding:40px 26px 28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--edge);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 90px rgba(0,0,0,.55);animation:rise .6s cubic-bezier(.2,1.3,.4,1)}
+.gift .bg{position:absolute;inset:0;border-radius:inherit;background-size:cover;background-position:center;opacity:.28;z-index:-1}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(5,12,28,.4);color:#fff;font:400 24px/1 var(--serif);cursor:pointer}
+.gift h2{margin:0;font-style:italic;font-weight:500;font-size:32px}
+.prize{border-radius:20px;padding:20px 18px;background:rgba(5,12,28,.4);border:1px solid rgba(233,196,106,.5)}
+.prize .ico{display:block;font-size:40px;line-height:1}
+.prize small{display:block;margin-top:8px;color:var(--gold);font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+.prize strong{display:block;margin-top:4px;font-size:28px;font-weight:700;line-height:1.2;color:var(--gold-hi)}
+#claimBtn{margin-top:22px}
+.role{margin:4px 0 18px;color:var(--gold);font-size:12px;letter-spacing:.26em;text-transform:uppercase;min-height:1em}
+.personal{animation:rise .7s ease both}
+.personal .claimed{margin:18px 0 0;color:#9ff0c0;font-size:16px;font-weight:600}
+.personal .rule{margin:16px auto 14px;max-width:240px}
+.personal small{display:block;color:var(--gold);font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+.pmsg{margin:10px auto 0;max-width:30em;font-style:italic;font-size:17.5px;line-height:1.65;color:#f2ede2}
+.pmsg em{color:var(--gold-hi);font-style:italic;font-weight:600}
+.sign{margin:14px 0 0;color:var(--gold);font-weight:600;letter-spacing:.04em}
+.note{margin:12px 0 0;color:var(--muted);font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.bg.b0{background-image:url(card-1.jpg)}.bg.b1{background-image:url(card-2.jpg)}.bg.b2{background-image:url(card-3.jpg)}.bg.b3{background-image:url(card-4.jpg)}
+
+/* Earth horizon motion */
+.route{stroke-dasharray:2 26;opacity:.75;animation:route 3s linear infinite}
+@keyframes route{to{stroke-dashoffset:-240}}
+.city{animation:city 4s ease-in-out infinite}
+@keyframes city{50%{opacity:.25}}
+
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg id="earth" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<canvas id="net" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <main class="card" id="card">
+    <p class="dear" id="dear">Dear Friend</p>
+    <p class="hny">Happy New Year</p>
+    <h1 class="year">2027</h1>
+    <p class="tag">Connecting people, lighting up the future</p>
+
+    <div class="rule" aria-hidden="true"><i></i></div>
+
+    <div class="count" id="count" role="timer">
+      <div class="unit"><b id="d">00</b><small>Days</small></div>
+      <div class="unit"><b id="h">00</b><small>Hours</small></div>
+      <div class="unit"><b id="m">00</b><small>Min</small></div>
+      <div class="unit"><b id="s">00</b><small>Sec</small></div>
+    </div>
+    <div id="done">The new year is here. Happy 2027!</div>
+
+    <button class="btn" id="openBtn" type="button">Open my gift</button>
+    <div class="msg" id="bad"><strong>Link not found</strong>Please open the personal link you received.</div>
+    <p class="preview" id="preview" hidden>Preview — each personal link shows that teammate's own name and gift.</p>
+
+    <p class="from">To my amazing Transmission Team, thank you for keeping us connected all year long. Warmest wishes for a joyful 2027!<span>— Nyambaatar</span></p>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="hello">
+  <article class="gift">
+    <div class="bg" id="giftBg"></div>
+    <button class="x" id="closeBtn" type="button" aria-label="Close">×</button>
+    <h2 id="hello"></h2>
+    <p class="role" id="role"></p>
+    <div class="prize"><span class="ico" id="ico"></span><small>Your gift</small><strong id="prize"></strong></div>
+    <button class="btn" id="claimBtn" type="button">Claim my gift</button>
+    <p class="note" id="note">Claim your gift to read your personal New Year message.</p>
+    <div class="personal" id="personal" hidden>
+      <p class="claimed">✓ Your gift is claimed</p>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <small>A message for you</small>
+      <p class="pmsg" id="pmsg"></p>
+      <p class="sign">With warm wishes — Nyambaatar</p>
+    </div>
+  </article>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = false; /* ambient animation always on (Windows "animations off" would otherwise freeze it) */
+
+/* ================= EDIT HERE =================
+   Each person gets a link:  https://your-site.vercel.app/?id=CODE  (or .../#CODE)
+   name / title / msg = what they see. Words between *stars* are shown in gold italics.
+   The gift is picked at random from GIFTS per person and stays the same for that link.
+   To give someone a fixed gift, add  gift:2  (gift numbers start at 0). */
+const PEOPLE = {
+  "55494": {name:"Davaasuren", title:"Director", msg:"Every member of the team is grateful for all your work, your decisions and your patience over the past year. May the road you lead us on grow wider in the new year, may your family be filled with love, and may our shared success climb ever higher. Happy New Year!"},
+  "uhxsy": {name:"Tuvshinjargal", title:"Manager", msg:"Heartfelt thanks for coordinating so many people and so much work. Just as your name means *calm happiness*, may your heart be calm, your life be happy and your work always be blessed in the new year."},
+  "3a5hn": {name:"Ariunbold", title:"Team Leader", msg:"We are deeply grateful for the responsibility you carried for our team this past year. May a *pure* white heart and courage as strong as *steel* stay with you in the new year, and may everything you wish for come true."},
+  "5wdjs": {name:"Lkhagvasuren", title:"", msg:"Thank you for every day we worked side by side this past year. In the new year, may your heart be at peace, may you be healthy, may your home be warm, and may everything you aim for surely come true."},
+  "s8hr3": {name:"Purevdavaa", title:"", msg:"Our team values every piece of work you have done and every smile you have shared. May the new year bring you more warmth at home, more success at work and more love from your friends."},
+  "wrhfe": {name:"Munkhbat", title:"", msg:"Just as your name means *eternally strong*, may your health stay strong forever and your life stay steady. Thank you for your hard work this past year; we wish you countless successes and plenty of joy in the new year."},
+  "d5k8u": {name:"Narangerel", title:"", msg:"May days as warm as the *sun* and as clear as *light* fill your home, your work and your life in the new year. Thank you for working together with us this past year; we believe we will keep moving forward together for years to come."},
+  "8b65r": {name:"Bat-Oyun", title:"Team Leader", msg:"May *firm* patience and deep *wisdom* always be with you. We thank you for leading our team's work this past year, and we wish that everything you have planned comes true and your family stays healthy in the new year."},
+  "2gpty": {name:"Amartuvshin", title:"", msg:"May the new year bring *peaceful* and *calm*, beautiful days into your life and your heart. Thank you for working hard with us this past year; let's keep doing great work together."},
+  "5ebaw": {name:"Ariunsan", title:"", msg:"In the new year, may your heart stay *pure*, your thoughts stay clear and everything you do bear fruit. Thank you for your work this past year; always stay as wonderful as you are with your team."},
+  "umzgc": {name:"Nasanbat", title:"", msg:"A long, healthy and *strong* life is the most beautiful gift of all. In the new year, may your family share happy times in harmony, and may your work always move forward."},
+  "2s6z9": {name:"Tsolmonbayar", title:"", msg:"Shine as brightly as the *morning star*, and just as your name brings *joy*, may happiness keep knocking at your door all through the new year. Thank you for our teamwork this past year."},
+  "8y8x8": {name:"Munkhjargal", title:"Team Leader", msg:"We are deeply grateful for your hard work leading the team this past year. As your name means *eternal happiness*, may lasting happiness, steady success and peace be with you in the new year."},
+  "4rfe3": {name:"Bolorchimeg", title:"", msg:"Clear as *crystal* and beautiful as an *ornament*, just like your name, may your new year be full of bright, shining days. Thank you for everything you contribute to our team."},
+  "qdw2w": {name:"Bat-Erdene", title:"", msg:"May your new year be full of beautiful days as precious as a *solid jewel*. We are grateful for your work this past year and wish you good health and happiness."},
+  "m5e2t": {name:"Davaakhuu", title:"", msg:"In the new year, may every *mountain pass* in front of you be easy to cross, and may everything you aim for come true. Thank you for working with us this past year; let's climb the next pass together too!"},
+  "zkztf": {name:"Jaina", title:"", msg:"May the new year bring days that make your heart glad, full of new ideas and new opportunities every day. Thank you for being part of our team; let's keep working hard together in the years ahead."},
+  "v8s74": {name:"Nemuun", title:"", msg:"As your name means *growing*, may your joy and good fortune keep growing in the new year, and may more and more of your wishes come true. Thank you for your hard work this past year; we believe we will keep moving forward together."},
+  "dj88q": {name:"Shagai", title:"", msg:"Like a perfect shot in the *shagai* (ankle-bone) shooting game, may every goal you aim for in the new year hit the mark, with good luck following you. Thank you for your work this past year; always stay this wonderful with your team."},
+  "nwt2w": {name:"Enkhzorig", title:"", msg:"Welcome the new year with *peace* and a *courageous* heart. May every challenge you face turn into success, may your family be happy, and may your work always move forward."},
+  "hucjh": {name:"Nyamdorj", title:"Team Leader", msg:"Thank you for supporting the team this past year with a heart as strong as a *dorj* (diamond). In the new year, may you be healthy, may your family be happy, and may everything you do always succeed."},
+  "gn9xg": {name:"Ankhbayar", title:"", msg:"From the *first* day of the new year to the last, may *joy* always be with you. We are grateful for your hard work and teamwork this past year."},
+  "3wuj8": {name:"Buyanpurev", title:"", msg:"May *good deeds* and a kind heart follow you into the new year, and may every good thing you do bear rich fruit. We sincerely wish you good health and a happy family."},
+  "g9ntt": {name:"Jantsanzaimar", title:"", msg:"In the new year, may your family, your work and your spirit all be lucky and warm. Thank you sincerely for being part of our team."},
+  "cy7vg": {name:"Otgonbat", title:"", msg:"Step into the new year with *firm* courage and joy, and may your dreams come true one by one. Thank you for our teamwork this past year; we believe we will keep moving forward together."},
+  "xr3ba": {name:"Enerelt", title:"", msg:"As your name means *compassion*, may the warm, caring heart you show others come back to you in the new year and fill your life with kindness. Thank you for the kindness you have shown our team."},
+  "utvhe": {name:"Ganbaatar", title:"", msg:"Be as strong as *steel* and as brave as a *hero*, and may you overcome every hill and hardship in the new year. Thank you for your hard work this past year; we believe we will keep moving forward together. May your family stay healthy."}
+};
+const GIFTS = [
+  {ico:"☕", name:"Coffee for a week"},
+  {ico:"🎬", name:"Two cinema tickets"},
+  {ico:"🍫", name:"A box of chocolates"},
+  {ico:"📚", name:"A book of your choice"},
+  {ico:"🧧", name:"Lucky red envelope"},
+  {ico:"🍕", name:"Pizza lunch with the team"}
+];
+const TARGET = new Date(2027,0,1,0,0,0).getTime();
+/* ============================================ */
+
+/* ---- Auto-fit: shrink the card if a short window can't hold it ---- */
+function fit(){
+  const card=$("card"); card.style.transform="none";
+  const avail = innerHeight*0.9, need = card.offsetHeight;
+  if(need>avail) card.style.transform=`scale(${(avail/need).toFixed(3)})`;
+}
+addEventListener("resize",fit); document.fonts && document.fonts.ready.then(fit); fit();
+
+/* ---- Countdown ---- */
+const pad=n=>String(n).padStart(2,"0");
+function setNum(id,v){const el=$(id); if(el.textContent!==v){el.textContent=v; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");}}
+function tick(){
+  const left=TARGET-Date.now();
+  if(left<=0){$("count").style.display="none"; $("done").style.display="block"; return;}
+  const s=Math.floor(left/1000);
+  setNum("d",pad(Math.floor(s/86400))); setNum("h",pad(Math.floor(s%86400/3600)));
+  setNum("m",pad(Math.floor(s%3600/60))); setNum("s",pad(s%60));
+}
+tick(); setInterval(tick,1000);
+
+/* ---- Who is this link for? ---- */
+const code=(new URLSearchParams(location.search).get("id")||location.hash.slice(1)||"").trim().toLowerCase();
+const hash=(str,n)=>{let h=7; for(const ch of str) h=(h*31+ch.charCodeAt(0))>>>0; return h%n;};
+let person=null;
+if(!code){ person={name:"Friend",code:"preview"}; $("preview").hidden=false; }
+else if(PEOPLE[code]) person=Object.assign({code},PEOPLE[code]);
+const KEY="ny2027-claimed-"+(person?person.code:"");
+const isClaimed=()=>{try{return localStorage.getItem(KEY)==="1"}catch(e){return false}};
+const setClaimed=()=>{try{localStorage.setItem(KEY,"1")}catch(e){}};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function markClaimed(){$("claimBtn").style.display="none"; $("note").hidden=true; $("personal").hidden=false; $("openBtn").textContent="See my gift & message";}
+if(!person){ $("openBtn").style.display="none"; $("bad").classList.add("on"); }
+else{
+  const gi=Number.isInteger(person.gift)?person.gift%GIFTS.length:hash(person.code+"g",GIFTS.length);
+  $("dear").textContent="Dear "+person.name;
+  $("hello").textContent="Dear "+person.name+",";
+  $("role").textContent=person.title||"";
+  $("pmsg").innerHTML=esc(person.msg||"Wishing you a happy, healthy and joyful 2027!").replace(/\*([^*]+)\*/g,"<em>$1</em>");
+  $("ico").textContent=GIFTS[gi].ico; $("prize").textContent=GIFTS[gi].name;
+  $("giftBg").className="bg b"+hash(person.code+"b",4);
+  if(isClaimed()) markClaimed();
+}
+function openGift(){ const r=$("openBtn").getBoundingClientRect(); $("modal").classList.add("on"); $("closeBtn").focus(); confetti(r.left+r.width/2,r.top); show(4); }
+function closeGift(){ $("modal").classList.remove("on"); $("openBtn").focus(); }
+$("openBtn").addEventListener("click",openGift);
+$("closeBtn").addEventListener("click",closeGift);
+$("modal").addEventListener("click",e=>{ if(e.target===$("modal")) closeGift(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape") closeGift(); });
+$("claimBtn").addEventListener("click",()=>{ const r=$("claimBtn").getBoundingClientRect(); setClaimed(); markClaimed(); confetti(r.left+r.width/2,r.top); show(6); });
+
+/* ---- Earth horizon with fiber routes (SVG) ---- */
+(function(){
+  const NS="http://www.w3.org/2000/svg", svg=$("earth"); const cx=800, cy=1180, rx=1150, ry=1080; // rim top at y=100: a bigger, rounder globe
+  const yAt=x=>cy-ry*Math.sqrt(Math.max(0,1-((x-cx)/rx)**2));
+  let h=`<defs>
+    <radialGradient id="eg" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#16406f"/><stop offset=".5" stop-color="#0a1f3c"/><stop offset="1" stop-color="#040a18"/></radialGradient>
+    <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#6fe7ff" stop-opacity="0"/><stop offset=".5" stop-color="#9ff2ff"/><stop offset="1" stop-color="#6fe7ff" stop-opacity="0"/></linearGradient>
+    <filter id="glow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>`;
+  h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="url(#rim)" stroke-width="26" opacity=".45" filter="url(#glow)"/>`;
+  h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#eg)"/>`;
+  h+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="url(#rim)" stroke-width="2"/>`;
+  let r=13; const rnd=()=>{r=(r*16807)%2147483647; return r/2147483647;};
+  const clusters=[[260,.5],[470,.9],[680,1],[900,.85],[1110,1],[1330,.6]];
+  const cities=[];
+  for(const [x0,k] of clusters){ for(let i=0;i<Math.round(60*k);i++){ const x=x0+(rnd()-.5)*190, y=yAt(x)+10+rnd()*(120+rnd()*120);
+    h+=`<circle class="city" style="animation-delay:-${(rnd()*4).toFixed(1)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(0.8+rnd()*1.6).toFixed(1)}" fill="${rnd()<.75?"#ffd98a":"#bff3ff"}" opacity="${(.35+rnd()*.55).toFixed(2)}"/>`; }
+    cities.push([x0, yAt(x0)+22]); }
+  svg.innerHTML=h;
+  // fiber hubs on the globe surface (viewBox coordinates)
+  const hubs=[]; for(let i=0;i<14;i++){ const x=140+i*(1320/13)+(rnd()-.5)*50; hubs.push([x, yAt(x)+28+rnd()*150]); }
+  const routes=[]; const seen=new Set();
+  const add=(i,j)=>{ const k=i<j?i+"-"+j:j+"-"+i; if(i===j||seen.has(k)) return; seen.add(k);
+    const [x1,y1]=hubs[i],[x2,y2]=hubs[j], d=Math.hypot(x2-x1,y2-y1);
+    routes.push({a:i,b:j,x1,y1,x2,y2,cx:(x1+x2)/2,cy:Math.min(y1,y2)-d*.62-40}); };
+  hubs.forEach((h,i)=>{ const near=hubs.map((q,j)=>[Math.hypot(q[0]-h[0],q[1]-h[1]),j]).sort((u,v)=>u[0]-v[0]); add(i,near[1][1]); add(i,near[2][1]); });
+  for(let i=0;i<5;i++) add(Math.floor(rnd()*14),Math.floor(rnd()*14));
+  window.__fiber={hubs,routes};
+})();
+
+/* ---- Sky: drifting light network, gold bokeh, fine fireworks (canvas) ---- */
+const sky=$("sky"), sc=sky.getContext("2d"); let SW,SH,nodes=[],bokeh=[],stars=[],sparks=[];
+function initSky(){
+  const dpr=Math.min(devicePixelRatio||1,2); SW=innerWidth; SH=innerHeight; sky.width=SW*dpr; sky.height=SH*dpr; sc.setTransform(dpr,0,0,dpr,0,0);
+  const area=SW*SH;
+  stars=Array.from({length:Math.round(area/4200)},()=>{const big=Math.random()<.09; return {x:Math.random()*SW,y:Math.random()*SH*.85,r:big?1.4+Math.random()*1.2:Math.random()*1.1+.25,t:Math.random()*6.283,sp:.6+Math.random()*2.2,big,flick:0,c:Math.random()<.2?"255,228,170":(Math.random()<.3?"190,235,255":"255,255,255")};});
+  nodes=Array.from({length:Math.round(Math.min(90,area/16000))},()=>({x:Math.random()*SW,y:Math.random()*SH*.75,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18}));
+  bokeh=Array.from({length:Math.round(Math.min(40,area/30000))},()=>({x:Math.random()*SW,y:Math.random()*SH,r:6+Math.random()*26,v:.08+Math.random()*.25,a:.05+Math.random()*.16,gold:Math.random()<.75}));
+}
+initSky(); addEventListener("resize",initSky);
+let pulses=[];
+function firework(){
+  const x=SW*(.12+Math.random()*.76), y=SH*(.1+Math.random()*.3), n=70, gold=Math.random()<.7;
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.05, v=1.2+Math.random()*1.8;
+    sparks.push({x,y,px:x,py:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:gold?(Math.random()<.5?"255,226,160":"233,196,106"):(Math.random()<.5?"160,240,255":"255,255,255")});}
+}
+function drawSky(t){
+  sc.clearRect(0,0,SW,SH);
+  for(const s of stars){
+    if(s.flick<=0 && Math.random()<.004) s.flick=1.2;
+    const w=.5+.5*Math.sin(t/1000*s.sp*1.8+s.t); let a=.08+.92*w*w; if(s.flick>0){a=Math.min(1,a+s.flick); s.flick-=.03;}
+    sc.globalAlpha=a; sc.fillStyle=`rgb(${s.c})`; sc.beginPath(); sc.arc(s.x,s.y,s.r,0,6.283); sc.fill();
+    if(s.big||s.flick>0){ const R=s.r*(s.big?8:5)*(.35+.9*a);
+      const g=sc.createRadialGradient(s.x,s.y,0,s.x,s.y,R); g.addColorStop(0,`rgba(${s.c},${.55*a})`); g.addColorStop(1,`rgba(${s.c},0)`);
+      sc.globalAlpha=1; sc.fillStyle=g; sc.beginPath(); sc.arc(s.x,s.y,R,0,6.283); sc.fill();
+      const L=R*1.6; sc.strokeStyle=`rgba(${s.c},${.7*a})`; sc.lineWidth=.8; sc.beginPath();
+      sc.moveTo(s.x-L,s.y); sc.lineTo(s.x+L,s.y); sc.moveTo(s.x,s.y-L); sc.lineTo(s.x,s.y+L); sc.stroke(); }
+  }
+  // network
+  const D=Math.min(190,SW*.18);
+  for(const n of nodes){n.x+=n.vx; n.y+=n.vy; if(n.x<0||n.x>SW) n.vx*=-1; if(n.y<0||n.y>SH*.78) n.vy*=-1;}
+  sc.lineWidth=1;
+  for(let i=0;i<nodes.length;i++) for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+    if(d<D){sc.globalAlpha=(1-d/D)*.22; sc.strokeStyle="#7fdcff"; sc.beginPath(); sc.moveTo(a.x,a.y); sc.lineTo(b.x,b.y); sc.stroke();
+      if(!calm && Math.random()<.0009) pulses.push({a:i,b:j,p:0});}}
+  for(const n of nodes){sc.globalAlpha=.5; sc.fillStyle="#a8ecff"; sc.beginPath(); sc.arc(n.x,n.y,1.6,0,6.283); sc.fill();}
+  pulses=pulses.filter(p=>{p.p+=.012; const a=nodes[p.a],b=nodes[p.b]; if(!a||!b||p.p>1) return false;
+    const x=a.x+(b.x-a.x)*p.p,y=a.y+(b.y-a.y)*p.p; const g=sc.createRadialGradient(x,y,0,x,y,8); g.addColorStop(0,"rgba(220,250,255,.95)"); g.addColorStop(1,"rgba(111,231,255,0)");
+    sc.globalAlpha=1; sc.fillStyle=g; sc.beginPath(); sc.arc(x,y,8,0,6.283); sc.fill(); return true;});
+  // bokeh
+  for(const k of bokeh){k.y-=k.v; if(k.y<-40){k.y=SH+40; k.x=Math.random()*SW;}
+    const g=sc.createRadialGradient(k.x,k.y,0,k.x,k.y,k.r); const c=k.gold?"233,196,106":"140,220,255";
+    g.addColorStop(0,`rgba(${c},${k.a})`); g.addColorStop(.7,`rgba(${c},${k.a*.5})`); g.addColorStop(1,`rgba(${c},0)`);
+    sc.globalAlpha=1; sc.fillStyle=g; sc.beginPath(); sc.arc(k.x,k.y,k.r,0,6.283); sc.fill();}
+  // fine fireworks with trails
+  sparks=sparks.filter(p=>p.life>0);
+  sc.lineCap="round";
+  for(const p of sparks){p.px=p.x; p.py=p.y; p.x+=p.vx; p.y+=p.vy; p.vy+=.018; p.vx*=.99; p.vy*=.99; p.life-=.009;
+    sc.globalAlpha=Math.max(p.life,0)*.9; sc.strokeStyle=`rgba(${p.c},1)`; sc.lineWidth=1.4; sc.beginPath(); sc.moveTo(p.px-p.vx*3,p.py-p.vy*3); sc.lineTo(p.x,p.y); sc.stroke();}
+  sc.globalAlpha=1;
+  drawNet();
+  requestAnimationFrame(drawSky);
+}
+requestAnimationFrame(drawSky);
+if(!calm){ setTimeout(firework,600); setInterval(()=>{ if(!document.hidden) firework(); },2600); }
+
+/* ---- Fiber light network over the globe ---- */
+const net=$("net"), nc=net.getContext("2d"); let NW,NH;
+function initNet(){const dpr=Math.min(devicePixelRatio||1,2); NW=innerWidth; NH=innerHeight; net.width=NW*dpr; net.height=NH*dpr; nc.setTransform(dpr,0,0,dpr,0,0);}
+initNet(); addEventListener("resize",initNet);
+const F=window.__fiber; const comets=[]; const flash=new Array(F.hubs.length).fill(0);
+F.routes.forEach((r,i)=>{ const n=1+(i%2); for(let k=0;k<n;k++) comets.push({r,t:Math.random(),v:.0025+Math.random()*.0035,dir:Math.random()<.5?1:-1,gold:Math.random()<.35}); });
+function qp(r,t){const u=1-t; return [u*u*r.x1+2*u*t*r.cx+t*t*r.x2, u*u*r.y1+2*u*t*r.cy+t*t*r.y2];}
+function drawNet(){
+  nc.clearRect(0,0,NW,NH);
+  const el=$("earth").getBoundingClientRect(), s=Math.max(el.width/1600,el.height/400), ox=el.left+(el.width-1600*s)/2, oy=el.top+(el.height-400*s);
+  const P=([x,y])=>[ox+x*s, oy+y*s];
+  // base fiber lines
+  nc.lineWidth=1.2;
+  for(const r of F.routes){ const a=P([r.x1,r.y1]), c=P([r.cx,r.cy]), b=P([r.x2,r.y2]);
+    nc.strokeStyle="rgba(111,231,255,.16)"; nc.beginPath(); nc.moveTo(a[0],a[1]); nc.quadraticCurveTo(c[0],c[1],b[0],b[1]); nc.stroke(); }
+  // flowing light
+  for(const m of comets){
+    m.t+=m.v; if(m.t>=1){ m.t=0; flash[m.dir>0?m.r.b:m.r.a]=1; m.dir=Math.random()<.5?1:-1; m.gold=Math.random()<.35; }
+    const col=m.gold?"255,226,160":"170,245,255";
+    for(let k=24;k>=0;k--){ const tt=m.t-k*.007; if(tt<0) continue; const [x,y]=P(qp(m.r, m.dir>0?tt:1-tt)); const f=1-k/24;
+      nc.globalAlpha=f*f*.9; nc.fillStyle=`rgb(${col})`; nc.beginPath(); nc.arc(x,y,1+1.8*f,0,6.283); nc.fill(); }
+    const [hx,hy]=P(qp(m.r, m.dir>0?m.t:1-m.t)); const g=nc.createRadialGradient(hx,hy,0,hx,hy,12);
+    g.addColorStop(0,`rgba(${col},.95)`); g.addColorStop(1,`rgba(${col},0)`); nc.globalAlpha=1; nc.fillStyle=g; nc.beginPath(); nc.arc(hx,hy,12,0,6.283); nc.fill();
+  }
+  // hubs with arrival flashes
+  F.hubs.forEach((h,i)=>{ const [x,y]=P(h); const f=flash[i]; flash[i]=Math.max(0,f-.02);
+    nc.globalAlpha=1; nc.fillStyle="#e9fbff"; nc.beginPath(); nc.arc(x,y,2.6,0,6.283); nc.fill();
+    const R=8+f*22; const g=nc.createRadialGradient(x,y,0,x,y,R); g.addColorStop(0,`rgba(111,231,255,${.35+.5*f})`); g.addColorStop(1,"rgba(111,231,255,0)");
+    nc.fillStyle=g; nc.beginPath(); nc.arc(x,y,R,0,6.283); nc.fill();
+    if(f>0){ nc.strokeStyle=`rgba(200,250,255,${f*.8})`; nc.lineWidth=1.2; nc.beginPath(); nc.arc(x,y,6+(1-f)*26,0,6.283); nc.stroke(); } });
+  nc.globalAlpha=1;
+}
+
+/* ---- Celebration on open / claim ---- */
+const cv=$("fx"), ctx=cv.getContext("2d"); let W,H,parts=[],rockets=[],running=false;
+function size(){const r=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*r; cv.height=H*r; ctx.setTransform(r,0,0,r,0,0);}
+size(); addEventListener("resize",size);
+const COLS=["#e9c46a","#fff3cf","#6fe7ff","#ffffff","#f4a7c4"];
+function start(){ if(!running){running=true; requestAnimationFrame(frame);} }
+function burst(x,y,n=80){const base=COLS[Math.floor(Math.random()*COLS.length)];
+  for(let i=0;i<n;i++){const a=Math.random()*6.283,v=1+Math.random()*4; parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:Math.random()<.7?base:"#fff",g:.05,d:.013});} start();}
+function confetti(x,y){ if(calm) return;
+  for(let i=0;i<140;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,v=4+Math.random()*7; parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:COLS[i%COLS.length],g:.18,d:.008,rect:true,rot:Math.random()*6});} start();}
+function show(n){ if(calm) return; for(let i=0;i<n;i++) setTimeout(()=>{rockets.push({x:W*(.15+Math.random()*.7),y:H,vy:-(7+Math.random()*3),ty:H*(.12+Math.random()*.3)}); start();}, i*320); }
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  rockets=rockets.filter(r=>{r.y+=r.vy; ctx.globalAlpha=1; ctx.fillStyle="#fff3cf"; ctx.fillRect(r.x-1,r.y,2,10); if(r.y<=r.ty){burst(r.x,r.y); return false;} return true;});
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.vx*=.985; p.life-=p.d; ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.c;
+    if(p.rect){p.rot+=.2; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillRect(-3,-1.5,6,3); ctx.restore();}
+    else{ctx.beginPath(); ctx.arc(p.x,p.y,2,0,6.283); ctx.fill();}}
+  ctx.globalAlpha=1;
+  if(parts.length||rockets.length) requestAnimationFrame(frame); else {running=false; ctx.clearRect(0,0,W,H);}
+}
+}
+</script>
+</body>
+</html>
